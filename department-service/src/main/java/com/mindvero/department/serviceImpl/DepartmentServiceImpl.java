@@ -1,6 +1,8 @@
 package com.mindvero.department.serviceImpl;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.mindvero.department.dto.DepartmentDto;
 import com.mindvero.department.entity.Department;
@@ -27,6 +29,12 @@ public class DepartmentServiceImpl implements DepartmentService {
 	@Override
 	public DepartmentDto getDepartentBCode(String deptCode) {
 		Department dept = departmentService.findByDepartmentCode(deptCode);
+		 if (dept == null) {
+	            throw new ResponseStatusException(
+	                HttpStatus.NOT_FOUND,
+	                "Department not found with code: " + deptCode
+	            );
+	        }
 		return DepartmentMapper.maptoDto(dept);
 	}
 

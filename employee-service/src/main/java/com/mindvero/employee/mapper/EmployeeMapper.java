@@ -12,7 +12,8 @@ public class EmployeeMapper {
 				employee.getFirstName(),
 				employee.getLastName(),
 				employee.getEmail(),
-				employee.getDepartmentCode());
+				employee.getDepartmentCode(),
+				employee.getOrganizationCode());
 		return dto;
 	}
 	
@@ -23,7 +24,8 @@ public class EmployeeMapper {
 				dto.getFirstName(),
 				dto.getLastName(),
 				dto.getEmail(),
-				dto.getDepartmentCode());
+				dto.getDepartmentCode(),
+				dto.getOrganizationCode());
 		return employee;
 	}
 
